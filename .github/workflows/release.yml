@@ -1,0 +1,16 @@
+name: Release Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    uses: Little-Princess-Studio/medot-official-plugin-registry/.github/workflows/publish-plugin.yml@main
+    with:
+      plugin_name: 'Qwen Image'
+      plugin_description: 'Qwen image generation models and paired reference capabilities.'
+      target: 'any'
+    secrets: inherit
